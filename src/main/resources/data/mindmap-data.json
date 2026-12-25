@@ -1,0 +1,267 @@
+{
+  "hybris": {
+    "root": {
+      "id": "sdb-root",
+      "title": "System Design",
+      "subtitle": "Beginner Glossary",
+      "category": "Core Foundations",
+      "accent": "#10B981",
+      "fresher": {
+        "analogy": "System design is like planning a busy restaurant kitchen so orders arrive fast, payments never double-charge, and the kitchen stays open even if one oven breaks.",
+        "summary": "A beginner-friendly system design glossary covering the terms you\"ll commonly hear in interviews and architecture discussions, illustrated with checkout and payment examples."
+      },
+      "intermediate": { "summary": "Switch to Intermediate or senior to unlock the Experienced Engineers distributed systems glossary." },
+      "senior": { "summary": "Switch to senior to unlock the Experienced Engineers distributed systems glossary." }
+    },
+    "branches": [
+      {
+        "id": "sdb-b1", "title": "Requirements & Performance", "subtitle": "10 Core Terms", "accent": "#38BDF8",
+        "children": [
+          { "id": "sdb-1", "title": "Functional requirement", "subtitle": "What the system must do", "def": "What the system must do. For example, a customer can place an order and pay for it." },
+          { "id": "sdb-2", "title": "Non-functional requirement", "subtitle": "How well it must work", "def": "How well the system must work. For example, 95% of order-status requests must finish within 200 ms." },
+          { "id": "sdb-3", "title": "Latency", "subtitle": "Time per operation", "def": "How long one operation takes. A payment status API might respond in 120 ms." },
+          { "id": "sdb-4", "title": "Throughput", "subtitle": "Work per unit time", "def": "How much work the system completes per unit of time, such as 1,000 requests per second." },
+          { "id": "sdb-5", "title": "RPS / QPS", "subtitle": "Traffic / processing rate", "def": "Requests per second or queries per second. These measure traffic or processing rate, depending on where you count." },
+          { "id": "sdb-6", "title": "p95 / p99 latency", "subtitle": "Tail response times", "def": "The response time at or below which 95% or 99% of measured requests complete. These reveal slow requests that an average can hide." },
+          { "id": "sdb-7", "title": "Availability", "subtitle": "Usable uptime share", "def": "How often the system is usable, measured by time or by the share of successful requests." },
+          { "id": "sdb-8", "title": "Scalability", "subtitle": "Handle more growth", "def": "The ability to handle more traffic or data as you add resources." },
+          { "id": "sdb-9", "title": "Elasticity", "subtitle": "Adapt to demand", "def": "The ability to add or remove resources as demand changes." },
+          { "id": "sdb-10", "title": "Capacity planning", "subtitle": "Estimate resources", "def": "Estimating the compute, storage, and network resources needed for expected and peak usage." }
+        ]
+      },
+      {
+        "id": "sdb-b2", "title": "Architecture & Traffic", "subtitle": "12 Core Terms", "accent": "#A855F7",
+        "children": [
+          { "id": "sdb-11", "title": "Client / server", "subtitle": "Requester & handler", "def": "The client makes a request, such as a browser or mobile app. The server handles it." },
+          { "id": "sdb-12", "title": "API / endpoint", "subtitle": "Contract & operation", "def": "An API defines how software communicates. An endpoint is a specific operation, such as GET /orders/123." },
+          { "id": "sdb-13", "title": "REST / gRPC / GraphQL", "subtitle": "API styles", "def": "Common API approaches. REST is typically organized around resources and HTTP operations. gRPC calls defined remote methods. GraphQL lets clients specify which fields to return." },
+          { "id": "sdb-14", "title": "DNS", "subtitle": "Name resolution", "def": "Resolves a domain name to an address or another DNS record used to reach the service." },
+          { "id": "sdb-15", "title": "Load balancer", "subtitle": "Traffic distribution", "def": "Distributes traffic across healthy servers. Round robin rotates among servers. Least connections picks the server with the fewest active connections." },
+          { "id": "sdb-16", "title": "Reverse proxy", "subtitle": "Backend front door", "def": "Receives requests on behalf of backend servers and forwards them. It can also handle TLS or caching." },
+          { "id": "sdb-17", "title": "API gateway", "subtitle": "Unified API entry", "def": "A common entry point for backend APIs. It can handle routing, authentication, and rate limiting." },
+          { "id": "sdb-18", "title": "CDN", "subtitle": "Edge content delivery", "def": "A distributed network that serves content, such as product images, from locations closer to users." },
+          { "id": "sdb-19", "title": "Vertical scaling", "subtitle": "Bigger server", "def": "Give an existing server more CPU, RAM, or storage." },
+          { "id": "sdb-20", "title": "Horizontal scaling", "subtitle": "More servers", "def": "Add more servers or service instances to share the workload." },
+          { "id": "sdb-21", "title": "Stateless / stateful", "subtitle": "Session memory", "def": "A stateless instance can handle a request without relying on session data stored on that instance. A stateful instance keeps information that later requests depend on." },
+          { "id": "sdb-22", "title": "Monolith / microservices", "subtitle": "Deployment shape", "def": "A monolith deploys application components together. Microservices split capabilities into independently deployable services." }
+        ]
+      },
+      {
+        "id": "sdb-b3", "title": "Databases & Caching", "subtitle": "12 Core Terms", "accent": "#10B981",
+        "children": [
+          { "id": "sdb-23", "title": "SQL database", "subtitle": "Relational tables", "def": "A relational database, such as PostgreSQL, that stores data in tables and supports SQL queries." },
+          { "id": "sdb-24", "title": "NoSQL database", "subtitle": "Non-relational stores", "def": "A family of databases that includes key-value, document, wide-column, and graph stores." },
+          { "id": "sdb-25", "title": "Index", "subtitle": "Lookup speedup", "def": "A data structure that speeds up lookups and some sorts. It uses storage and adds work to writes." },
+          { "id": "sdb-26", "title": "Transaction", "subtitle": "Unit of work", "def": "A group of database operations treated as one unit of work." },
+          { "id": "sdb-27", "title": "ACID", "subtitle": "Transaction guarantees", "def": "Four transaction properties. Atomicity means all or nothing. Consistency preserves database rules. Isolation controls how concurrent transactions interact. Durability keeps committed changes after a failure." },
+          { "id": "sdb-28", "title": "Replication", "subtitle": "Copy data", "def": "Copying data across database instances for availability, recovery, or read capacity." },
+          { "id": "sdb-29", "title": "Partitioning / sharding", "subtitle": "Split datasets", "def": "Partitioning splits data into subsets. Sharding distributes those subsets across database servers." },
+          { "id": "sdb-30", "title": "Strong / eventual consistency", "subtitle": "Replica freshness", "def": "With strong consistency in the usual system design sense, reads reflect the latest completed write. With eventual consistency, reads can temporarily return older data, and replicas converge once updates stop." },
+          { "id": "sdb-31", "title": "CAP theorem", "subtitle": "Partition trade-off", "def": "During a network partition, a distributed system cannot guarantee both strong consistency and a successful response to every request received by a working node." },
+          { "id": "sdb-32", "title": "Cache", "subtitle": "Fast memory store", "def": "A faster store for frequently accessed data. For example, cache product details to reduce database reads." },
+          { "id": "sdb-33", "title": "Cache hit / miss", "subtitle": "Lookup outcome", "def": "A hit means the requested data is in the cache. A miss means the system must fetch or compute it." },
+          { "id": "sdb-34", "title": "TTL / invalidation", "subtitle": "Cache freshness", "def": "A TTL expires a cached entry after a set time. Invalidation removes or marks it stale when its source changes." }
+        ]
+      },
+      {
+        "id": "sdb-b4", "title": "Communication & Reliability", "subtitle": "13 Core Terms", "accent": "#F59E0B",
+        "children": [
+          { "id": "sdb-35", "title": "Synchronous / asynchronous", "subtitle": "Waiting behavior", "def": "In synchronous communication, the caller waits for a response. With asynchronous processing, the caller can continue while work happens separately." },
+          { "id": "sdb-36", "title": "Message queue", "subtitle": "Async job buffer", "def": "Holds work for consumers to process. For example, a worker picks up an order-confirmation email job." },
+          { "id": "sdb-37", "title": "Publish/subscribe", "subtitle": "Event fan-out", "def": "Multiple subscribers can independently receive the same event. For example, OrderPlaced can notify both inventory and analytics." },
+          { "id": "sdb-38", "title": "Webhook", "subtitle": "HTTP callback", "def": "An HTTP callback sent when an event occurs. A payment gateway can use one to report a successful payment." },
+          { "id": "sdb-39", "title": "Idempotency", "subtitle": "Safe retries", "def": "Repeating an operation has the same intended effect as performing it once. A repeated payment request with the same idempotency key should avoid creating a second charge." },
+          { "id": "sdb-40", "title": "Timeout / retry / backoff", "subtitle": "Transient failure handling", "def": "A timeout stops waiting. A retry tries again. Backoff adds a delay between attempts, often increasing it to reduce pressure on a struggling service." },
+          { "id": "sdb-41", "title": "Circuit breaker", "subtitle": "Stop cascading failure", "def": "Temporarily stops calls to a dependency after repeated failures, then allows limited calls to check whether it has recovered." },
+          { "id": "sdb-42", "title": "Rate limiting", "subtitle": "Traffic caps", "def": "Restricts requests over a time window, such as 100 requests per minute per account." },
+          { "id": "sdb-43", "title": "Dead-letter queue (DLQ)", "subtitle": "Failed message bin", "def": "Holds messages that could not be processed so they can be investigated or replayed." },
+          { "id": "sdb-44", "title": "Single point of failure (SPOF)", "subtitle": "Critical weak link", "def": "A component whose failure can bring down the system." },
+          { "id": "sdb-45", "title": "Redundancy / failover", "subtitle": "Backup switching", "def": "Redundancy provides extra instances or copies. Failover switches traffic or work to a healthy one when a failure occurs." },
+          { "id": "sdb-46", "title": "High availability / fault tolerance", "subtitle": "Uptime resilience", "def": "High availability minimizes downtime. Fault tolerance keeps the system operating through specified failures." },
+          { "id": "sdb-47", "title": "RPO / RTO", "subtitle": "Recovery targets", "def": "Recovery Point Objective is the target for acceptable data loss measured in time. Recovery Time Objective is the target time to restore service." }
+        ]
+      },
+      {
+        "id": "sdb-b5", "title": "Security, Monitoring & Deployments", "subtitle": "7 Core Terms", "accent": "#EC4899",
+        "children": [
+          { "id": "sdb-48", "title": "Authentication / authorization", "subtitle": "Who vs permissions", "def": "Authentication verifies who you are. Authorization determines what you can access or do." },
+          { "id": "sdb-49", "title": "TLS / HTTPS", "subtitle": "Encrypted transit", "def": "TLS protects data in transit. HTTPS is HTTP over TLS." },
+          { "id": "sdb-50", "title": "Logs / metrics / traces", "subtitle": "Telemetry signals", "def": "Logs record individual events. Metrics track numeric measurements over time. Traces follow a request across services." },
+          { "id": "sdb-51", "title": "Observability", "subtitle": "System visibility", "def": "The ability to understand what the system is doing using signals such as logs, metrics, and traces." },
+          { "id": "sdb-52", "title": "SLI / SLO / SLA", "subtitle": "Reliability targets", "def": "An SLI is a measurement, such as the share of successful requests. An SLO is its target, such as 99.9% monthly success. An SLA is a formal service commitment." },
+          { "id": "sdb-53", "title": "CI/CD", "subtitle": "Delivery pipeline", "def": "Continuous integration regularly builds and tests changes. Continuous delivery keeps changes ready to release. Continuous deployment automatically releases changes that pass the pipeline." },
+          { "id": "sdb-54", "title": "Rolling / canary / blue-green deployment", "subtitle": "Safe rollout strategies", "def": "Rolling replaces instances in batches. Canary exposes a small share of traffic to the new version first. Blue-green switches traffic between two environments." }
+        ]
+      }
+    ]
+  },
+  "sd_beginner": {
+    "root": {
+      "id": "sde-root",
+      "title": "System Design",
+      "subtitle": "Experienced Glossary",
+      "category": "Distributed Systems",
+      "accent": "#F59E0B",
+      "intermediate": { "summary": "At the experienced level, the focus shifts to what the system guarantees, how it behaves under load or failure, and what each design choice costs." },
+      "senior": { "summary": "Focus on strict guarantees (linearizability, serializability), concurrency control, overload protection, and multi-region blast-radius isolation." }
+    },
+
+    "branches": [
+      {
+        "id": "sde-b1", "title": "Distributed Systems & Consistency", "subtitle": "10 Advanced Terms", "accent": "#38BDF8",
+        "children": [
+          { "id": "sde-1", "title": "Linearizability", "subtitle": "Real-time atomic order", "def": "Each operation appears to take effect at one instant between its start and finish, and operations respect real-time ordering." },
+          { "id": "sde-2", "title": "Serializability", "subtitle": "Sequential equivalence", "def": "Concurrent transactions produce a result equivalent to running them one at a time in some order. Strict serializability also respects real-time ordering." },
+          { "id": "sde-3", "title": "Isolation levels", "subtitle": "Concurrent visibility", "def": "Rules for what concurrent transactions can observe. Common levels include Read Committed, Repeatable Read, and Serializable. Exact guarantees depend on the database." },
+          { "id": "sde-4", "title": "Read-your-writes consistency", "subtitle": "Self-write visibility", "def": "After a successful write, a client can read its own update even when other clients may still see older data." },
+          { "id": "sde-5", "title": "Consensus", "subtitle": "Node agreement", "def": "A protocol that lets distributed nodes agree on decisions despite certain failures. Raft is a common example." },
+          { "id": "sde-6", "title": "Quorum", "subtitle": "Majority participation", "def": "The number of replicas required to participate in a decision or operation. A majority is a common quorum size." },
+          { "id": "sde-7", "title": "Split brain", "subtitle": "Dual leader hazard", "def": "Multiple nodes act as the leader after losing contact, potentially accepting conflicting writes." },
+          { "id": "sde-8", "title": "Lease / fencing token", "subtitle": "Stale leader guard", "def": "A lease grants temporary authority. A fencing token lets the receiving system reject operations from an old lease holder that resumes after its lease expires." },
+          { "id": "sde-9", "title": "PACELC", "subtitle": "Normal vs partition trade-off", "def": "During a partition, consider availability versus consistency. Else, during normal operation, consider latency versus consistency." },
+          { "id": "sde-10", "title": "CRDT", "subtitle": "Conflict-free merges", "def": "A data type designed so replicas can accept updates independently and merge them consistently, such as a distributed counter." }
+        ]
+      },
+      {
+        "id": "sde-b2", "title": "Data Storage & Concurrency", "subtitle": "10 Advanced Terms", "accent": "#10B981",
+        "children": [
+          { "id": "sde-11", "title": "MVCC", "subtitle": "Multi-version snapshots", "def": "Multi-Version Concurrency Control keeps multiple versions of data so transactions can read a snapshot while other transactions write." },
+          { "id": "sde-12", "title": "Optimistic / pessimistic locking", "subtitle": "Conflict strategies", "def": "Optimistic locking checks for conflicts at update time, often using a version number. Pessimistic locking acquires a lock before proceeding." },
+          { "id": "sde-13", "title": "Compare-and-set (CAS)", "subtitle": "Atomic conditional write", "def": "Updates a value only if it still matches the expected value or version. Useful for preventing lost updates." },
+          { "id": "sde-14", "title": "Write-ahead log (WAL)", "subtitle": "Crash recovery log", "def": "Records changes before their corresponding data pages are written, allowing recovery after a crash." },
+          { "id": "sde-15", "title": "Change Data Capture (CDC)", "subtitle": "Stream DB changes", "def": "Streams database changes to other systems, such as search indexes, analytics pipelines, or event consumers." },
+          { "id": "sde-16", "title": "B-tree / LSM-tree", "subtitle": "Storage engines", "def": "Two storage structures with different trade-offs. B-trees update an ordered page structure. LSM-trees buffer writes and merge sorted runs through compaction." },
+          { "id": "sde-17", "title": "Write amplification", "subtitle": "Physical write multiplier", "def": "One logical write causes multiple physical writes, for example through indexes, logging, or compaction." },
+          { "id": "sde-18", "title": "Hot partition", "subtitle": "Skewed shard load", "def": "One shard receives disproportionate traffic. Adding shards alone may do little if most requests still target the same key." },
+          { "id": "sde-19", "title": "Consistent hashing", "subtitle": "Minimal key movement", "def": "Maps keys to nodes in a way that limits how many keys move when nodes join or leave." },
+          { "id": "sde-20", "title": "Online schema migration", "subtitle": "Expand and contract", "def": "Changes the database schema while the application serves traffic. Expand and contract adds the new structure, migrates readers, writers, and data, then removes the old structure." }
+        ]
+      },
+      {
+        "id": "sde-b3", "title": "Messaging & Multi-Service Workflows", "subtitle": "10 Advanced Terms", "accent": "#A855F7",
+        "children": [
+          { "id": "sde-21", "title": "Delivery semantics", "subtitle": "At-most / at-least / exactly", "def": "At most once allows loss. At least once allows duplicates. Exactly once depends on the boundary covered, such as broker processing or a specific destination write." },
+          { "id": "sde-22", "title": "Ordering guarantees", "subtitle": "Per-key sequencing", "def": "Define which messages a consumer sees in sequence. Ordering is often guaranteed per partition or key, such as orderId." },
+          { "id": "sde-23", "title": "Consumer lag", "subtitle": "Processing backlog", "def": "How far a consumer is behind the latest available messages, measured in records or time." },
+          { "id": "sde-24", "title": "Replay", "subtitle": "Reprocess past events", "def": "Reprocessing past events, for example to rebuild a search index. Consumers that perform side effects need to account for duplicates." },
+          { "id": "sde-25", "title": "Transactional outbox", "subtitle": "Atomic DB + event write", "def": "Saves a business change and an event record in the same database transaction. A relay publishes the event afterward, and consumers handle possible duplicate delivery." },
+          { "id": "sde-26", "title": "Saga", "subtitle": "Compensating transactions", "def": "Coordinates a workflow through local transactions across services. If a later step fails, compensating actions may release inventory or refund a payment." },
+          { "id": "sde-27", "title": "Two-phase commit (2PC)", "subtitle": "Distributed prepare/commit", "def": "Participants first prepare a distributed transaction, then commit or abort based on the coordinator\"s decision. Prepared participants can be left waiting during certain failures." },
+          { "id": "sde-28", "title": "Orchestration / choreography", "subtitle": "Workflow coordination", "def": "Orchestration uses a coordinator to direct workflow steps. Choreography lets services react to each other\"s events." },
+          { "id": "sde-29", "title": "CQRS", "subtitle": "Read/write separation", "def": "Command Query Responsibility Segregation uses separate models for writes and reads, allowing each side to be designed around its workload." },
+          { "id": "sde-30", "title": "Event sourcing", "subtitle": "Event log source of truth", "def": "Stores events as the source of truth and derives current state by applying them. A projection is a derived view built for a particular read use case." }
+        ]
+      },
+      {
+        "id": "sde-b4", "title": "Overload, Latency & Resilience", "subtitle": "10 Advanced Terms", "accent": "#F59E0B",
+        "children": [
+          { "id": "sde-31", "title": "Backpressure", "subtitle": "Signal to slow down", "def": "A downstream service or consumer signals upstream producers to slow down when it cannot keep up." },
+          { "id": "sde-32", "title": "Load shedding", "subtitle": "Drop excess work", "def": "Rejects or drops some work during overload so the system can continue serving other requests." },
+          { "id": "sde-33", "title": "Bulkhead", "subtitle": "Isolate resource pools", "def": "Isolates resources such as thread pools or connection pools so one dependency\"s failure affects fewer operations." },
+          { "id": "sde-34", "title": "Retry budget / jitter", "subtitle": "Prevent retry storms", "def": "A retry budget limits extra traffic from retries. Jitter randomizes retry timing so clients avoid retrying at the same moment." },
+          { "id": "sde-35", "title": "Deadline propagation", "subtitle": "Remaining time budget", "def": "Passes the remaining time budget through service calls so downstream work can stop when the original request expires." },
+          { "id": "sde-36", "title": "Tail latency / fan-out", "subtitle": "Slowest-dependency impact", "def": "Tail latency is the slow end of the response-time distribution. If a request fans out to many dependencies and waits for all of them, one slow dependency can delay the whole response." },
+          { "id": "sde-37", "title": "Cache stampede", "subtitle": "Simultaneous expiry miss", "def": "Many requests miss the same expired cache entry and hit the backend at once. Request coalescing lets them share one in-flight fetch." },
+          { "id": "sde-38", "title": "Graceful degradation", "subtitle": "Preserve core flow", "def": "Keeps core functionality available while disabling or simplifying secondary features. Checkout can continue while recommendations are unavailable." },
+          { "id": "sde-39", "title": "Blast radius", "subtitle": "Failure impact scope", "def": "The users, tenants, regions, or services affected by a failure or deployment." },
+          { "id": "sde-40", "title": "Error budget / burn rate", "subtitle": "SLO failure allowance", "def": "An error budget is the amount of failure an SLO allows. Burn rate measures how quickly the system consumes it." }
+        ]
+      },
+      {
+        "id": "sde-b5", "title": "Multi-Region & Platform Design", "subtitle": "6 Advanced Terms", "accent": "#EC4899",
+        "children": [
+          { "id": "sde-41", "title": "Active-active / active-passive", "subtitle": "Multi-region topology", "def": "Active-active serves traffic from multiple regions. Active-passive uses a standby for failover. In either model, specify where writes can happen and how data replicates." },
+          { "id": "sde-42", "title": "Control plane / data plane", "subtitle": "Manage vs serve", "def": "The control plane configures and manages the system. The data plane processes live requests or traffic." },
+          { "id": "sde-43", "title": "Multi-tenancy / noisy neighbor", "subtitle": "Shared infrastructure", "def": "Multiple customers share infrastructure. A noisy neighbor consumes enough shared capacity to degrade other tenants\" performance." },
+          { "id": "sde-44", "title": "Cell-based architecture", "subtitle": "Failure isolation cells", "def": "Divides the system into independently operated groups that each serve a subset of traffic, limiting the blast radius of a failure." },
+          { "id": "sde-45", "title": "Service mesh / mTLS", "subtitle": "Zero-trust S2S traffic", "def": "A service mesh applies policies and collects telemetry for service-to-service traffic. Mutual TLS authenticates both ends of a connection and encrypts traffic." },
+          { "id": "sde-46", "title": "Data residency", "subtitle": "Regional compliance", "def": "Requirements governing where data is stored or processed, including replicas and backups." }
+        ]
+      }
+    ]
+  },
+  "sd_experienced": {
+    "root": {
+      "id": "sde-root",
+      "title": "System Design",
+      "subtitle": "Experienced Glossary",
+      "category": "Distributed Systems",
+      "accent": "#F59E0B",
+      "intermediate": { "summary": "At the experienced level, the focus shifts to what the system guarantees, how it behaves under load or failure, and what each design choice costs." },
+      "senior": { "summary": "Focus on strict guarantees (linearizability, serializability), concurrency control, overload protection, and multi-region blast-radius isolation." }
+    },
+    "branches": [
+      {
+        "id": "sde-b1", "title": "Distributed Systems & Consistency", "subtitle": "10 Advanced Terms", "accent": "#38BDF8",
+        "children": [
+          { "id": "sde-1", "title": "Linearizability", "subtitle": "Real-time atomic order", "def": "Each operation appears to take effect at one instant between its start and finish, and operations respect real-time ordering." },
+          { "id": "sde-2", "title": "Serializability", "subtitle": "Sequential equivalence", "def": "Concurrent transactions produce a result equivalent to running them one at a time in some order. Strict serializability also respects real-time ordering." },
+          { "id": "sde-3", "title": "Isolation levels", "subtitle": "Concurrent visibility", "def": "Rules for what concurrent transactions can observe. Common levels include Read Committed, Repeatable Read, and Serializable. Exact guarantees depend on the database." },
+          { "id": "sde-4", "title": "Read-your-writes consistency", "subtitle": "Self-write visibility", "def": "After a successful write, a client can read its own update even when other clients may still see older data." },
+          { "id": "sde-5", "title": "Consensus", "subtitle": "Node agreement", "def": "A protocol that lets distributed nodes agree on decisions despite certain failures. Raft is a common example." },
+          { "id": "sde-6", "title": "Quorum", "subtitle": "Majority participation", "def": "The number of replicas required to participate in a decision or operation. A majority is a common quorum size." },
+          { "id": "sde-7", "title": "Split brain", "subtitle": "Dual leader hazard", "def": "Multiple nodes act as the leader after losing contact, potentially accepting conflicting writes." },
+          { "id": "sde-8", "title": "Lease / fencing token", "subtitle": "Stale leader guard", "def": "A lease grants temporary authority. A fencing token lets the receiving system reject operations from an old lease holder that resumes after its lease expires." },
+          { "id": "sde-9", "title": "PACELC", "subtitle": "Normal vs partition trade-off", "def": "During a partition, consider availability versus consistency. Else, during normal operation, consider latency versus consistency." },
+          { "id": "sde-10", "title": "CRDT", "subtitle": "Conflict-free merges", "def": "A data type designed so replicas can accept updates independently and merge them consistently, such as a distributed counter." }
+        ]
+      },
+      {
+        "id": "sde-b2", "title": "Data Storage & Concurrency", "subtitle": "10 Advanced Terms", "accent": "#10B981",
+        "children": [
+          { "id": "sde-11", "title": "MVCC", "subtitle": "Multi-version snapshots", "def": "Multi-Version Concurrency Control keeps multiple versions of data so transactions can read a snapshot while other transactions write." },
+          { "id": "sde-12", "title": "Optimistic / pessimistic locking", "subtitle": "Conflict strategies", "def": "Optimistic locking checks for conflicts at update time, often using a version number. Pessimistic locking acquires a lock before proceeding." },
+          { "id": "sde-13", "title": "Compare-and-set (CAS)", "subtitle": "Atomic conditional write", "def": "Updates a value only if it still matches the expected value or version. Useful for preventing lost updates." },
+          { "id": "sde-14", "title": "Write-ahead log (WAL)", "subtitle": "Crash recovery log", "def": "Records changes before their corresponding data pages are written, allowing recovery after a crash." },
+          { "id": "sde-15", "title": "Change Data Capture (CDC)", "subtitle": "Stream DB changes", "def": "Streams database changes to other systems, such as search indexes, analytics pipelines, or event consumers." },
+          { "id": "sde-16", "title": "B-tree / LSM-tree", "subtitle": "Storage engines", "def": "Two storage structures with different trade-offs. B-trees update an ordered page structure. LSM-trees buffer writes and merge sorted runs through compaction." },
+          { "id": "sde-17", "title": "Write amplification", "subtitle": "Physical write multiplier", "def": "One logical write causes multiple physical writes, for example through indexes, logging, or compaction." },
+          { "id": "sde-18", "title": "Hot partition", "subtitle": "Skewed shard load", "def": "One shard receives disproportionate traffic. Adding shards alone may do little if most requests still target the same key." },
+          { "id": "sde-19", "title": "Consistent hashing", "subtitle": "Minimal key movement", "def": "Maps keys to nodes in a way that limits how many keys move when nodes join or leave." },
+          { "id": "sde-20", "title": "Online schema migration", "subtitle": "Expand and contract", "def": "Changes the database schema while the application serves traffic. Expand and contract adds the new structure, migrates readers, writers, and data, then removes the old structure." }
+        ]
+      },
+      {
+        "id": "sde-b3", "title": "Messaging & Multi-Service Workflows", "subtitle": "10 Advanced Terms", "accent": "#A855F7",
+        "children": [
+          { "id": "sde-21", "title": "Delivery semantics", "subtitle": "At-most / at-least / exactly", "def": "At most once allows loss. At least once allows duplicates. Exactly once depends on the boundary covered, such as broker processing or a specific destination write." },
+          { "id": "sde-22", "title": "Ordering guarantees", "subtitle": "Per-key sequencing", "def": "Define which messages a consumer sees in sequence. Ordering is often guaranteed per partition or key, such as orderId." },
+          { "id": "sde-23", "title": "Consumer lag", "subtitle": "Processing backlog", "def": "How far a consumer is behind the latest available messages, measured in records or time." },
+          { "id": "sde-24", "title": "Replay", "subtitle": "Reprocess past events", "def": "Reprocessing past events, for example to rebuild a search index. Consumers that perform side effects need to account for duplicates." },
+          { "id": "sde-25", "title": "Transactional outbox", "subtitle": "Atomic DB + event write", "def": "Saves a business change and an event record in the same database transaction. A relay publishes the event afterward, and consumers handle possible duplicate delivery." },
+          { "id": "sde-26", "title": "Saga", "subtitle": "Compensating transactions", "def": "Coordinates a workflow through local transactions across services. If a later step fails, compensating actions may release inventory or refund a payment." },
+          { "id": "sde-27", "title": "Two-phase commit (2PC)", "subtitle": "Distributed prepare/commit", "def": "Participants first prepare a distributed transaction, then commit or abort based on the coordinator\"s decision. Prepared participants can be left waiting during certain failures." },
+          { "id": "sde-28", "title": "Orchestration / choreography", "subtitle": "Workflow coordination", "def": "Orchestration uses a coordinator to direct workflow steps. Choreography lets services react to each other\"s events." },
+          { "id": "sde-29", "title": "CQRS", "subtitle": "Read/write separation", "def": "Command Query Responsibility Segregation uses separate models for writes and reads, allowing each side to be designed around its workload." },
+          { "id": "sde-30", "title": "Event sourcing", "subtitle": "Event log source of truth", "def": "Stores events as the source of truth and derives current state by applying them. A projection is a derived view built for a particular read use case." }
+        ]
+      },
+      {
+        "id": "sde-b4", "title": "Overload, Latency & Resilience", "subtitle": "10 Advanced Terms", "accent": "#F59E0B",
+        "children": [
+          { "id": "sde-31", "title": "Backpressure", "subtitle": "Signal to slow down", "def": "A downstream service or consumer signals upstream producers to slow down when it cannot keep up." },
+          { "id": "sde-32", "title": "Load shedding", "subtitle": "Drop excess work", "def": "Rejects or drops some work during overload so the system can continue serving other requests." },
+          { "id": "sde-33", "title": "Bulkhead", "subtitle": "Isolate resource pools", "def": "Isolates resources such as thread pools or connection pools so one dependency\"s failure affects fewer operations." },
+          { "id": "sde-34", "title": "Retry budget / jitter", "subtitle": "Prevent retry storms", "def": "A retry budget limits extra traffic from retries. Jitter randomizes retry timing so clients avoid retrying at the same moment." },
+          { "id": "sde-35", "title": "Deadline propagation", "subtitle": "Remaining time budget", "def": "Passes the remaining time budget through service calls so downstream work can stop when the original request expires." },
+          { "id": "sde-36", "title": "Tail latency / fan-out", "subtitle": "Slowest-dependency impact", "def": "Tail latency is the slow end of the response-time distribution. If a request fans out to many dependencies and waits for all of them, one slow dependency can delay the whole response." },
+          { "id": "sde-37", "title": "Cache stampede", "subtitle": "Simultaneous expiry miss", "def": "Many requests miss the same expired cache entry and hit the backend at once. Request coalescing lets them share one in-flight fetch." },
+          { "id": "sde-38", "title": "Graceful degradation", "subtitle": "Preserve core flow", "def": "Keeps core functionality available while disabling or simplifying secondary features. Checkout can continue while recommendations are unavailable." },
+          { "id": "sde-39", "title": "Blast radius", "subtitle": "Failure impact scope", "def": "The users, tenants, regions, or services affected by a failure or deployment." },
+          { "id": "sde-40", "title": "Error budget / burn rate", "subtitle": "SLO failure allowance", "def": "An error budget is the amount of failure an SLO allows. Burn rate measures how quickly the system consumes it." }
+        ]
+      },
+      {
+        "id": "sde-b5", "title": "Multi-Region & Platform Design", "subtitle": "6 Advanced Terms", "accent": "#EC4899",
+        "children": [
+          { "id": "sde-41", "title": "Active-active / active-passive", "subtitle": "Multi-region topology", "def": "Active-active serves traffic from multiple regions. Active-passive uses a standby for failover. In either model, specify where writes can happen and how data replicates." },
+          { "id": "sde-42", "title": "Control plane / data plane", "subtitle": "Manage vs serve", "def": "The control plane configures and manages the system. The data plane processes live requests or traffic." },
+          { "id": "sde-43", "title": "Multi-tenancy / noisy neighbor", "subtitle": "Shared infrastructure", "def": "Multiple customers share infrastructure. A noisy neighbor consumes enough shared capacity to degrade other tenants\" performance." },
+          { "id": "sde-44", "title": "Cell-based architecture", "subtitle": "Failure isolation cells", "def": "Divides the system into independently operated groups that each serve a subset of traffic, limiting the blast radius of a failure." },
+          { "id": "sde-45", "title": "Service mesh / mTLS", "subtitle": "Zero-trust S2S traffic", "def": "A service mesh applies policies and collects telemetry for service-to-service traffic. Mutual TLS authenticates both ends of a connection and encrypts traffic." },
+          { "id": "sde-46", "title": "Data residency", "subtitle": "Regional compliance", "def": "Requirements governing where data is stored or processed, including replicas and backups." }
+        ]
+      }
+    ]
+  }
+}
